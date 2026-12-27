@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIAMOND CLUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --preto: #000;
+    --grafite: #0f0f0f;
+    --linha: #232323;
+    --branco: #fff;
+    --cinza: #7d7d7d;
+    --prata: #cfd3d8;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--preto);
+    color: var(--branco);
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  .anton { font-family: 'Anton', Impact, sans-serif; text-transform: uppercase; font-weight: 400; }
+
+  /* ---------- TOPO ---------- */
+  .topo {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 36px;
+    mix-blend-mode: difference;
+  }
+  .topo a, .topo button { color: #fff; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; background: none; border: none; }
+  .topo .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .topo .marca svg { width: 26px; height: 26px; }
+  .topo-links { display: flex; gap: 34px; }
+
+  /* ---------- CAPA ---------- */
+  .capa {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    position: relative;
+    text-align: center;
+    padding: 120px 20px 60px;
+    overflow: hidden;
+  }
+  .capa-diamante {
+    position: absolute; top: 50%; left: 50%;
+    width: min(95vw, 900px);
+    transform: translate(-50%, -50%);
+    opacity: 0.09;
+    animation: girar 40s linear infinite;
+  }
+  @keyframes girar {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+  .capa small { letter-spacing: 8px; font-size: 12px; color: var(--cinza); text-transform: uppercase; position: relative; }
+  .capa h1 {
+    font-size: clamp(70px, 17vw, 260px);
+    line-height: 0.88;
+    margin: 18px 0 26px;
+    position: relative;
+  }
+  .capa h1 .contorno {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--branco);
+  }
+  .capa .botao-capa {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 12px;
+    border: 1px solid var(--branco);
+    padding: 16px 40px;
+    font-size: 13px; letter-spacing: 4px; text-transform: uppercase;
+    transition: 0.25s;
+  }
+  .capa .botao-capa:hover { background: var(--branco); color: #000; }
+  .rolar { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font-size: 11px; letter-spacing: 4px; color: var(--cinza); }
+
+  /* ---------- FAIXA DE TEXTO ---------- */
+  .faixa { border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); overflow: hidden; white-space: nowrap; padding: 18px 0; }
+  .faixa-trilho { display: inline-flex; gap: 40px; align-items: center; animation: correr 30s linear infinite; }
+  .faixa-trilho span { font-size: 34px; }
+  .faixa-trilho svg { width: 28px; height: 28px; }
+  @keyframes correr { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ---------- COLECAO ---------- */
+  .colecao { padding: 100px 36px 60px; max-width: 1500px; margin: 0 auto; }
+  .colecao-topo { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 24px; margin-bottom: 40px; }
+  .colecao-topo h2 { font-size: clamp(44px, 8vw, 110px); line-height: 0.9; }
+  .filtros { display: flex; gap: 22px; flex-wrap: wrap; }
+  .filtros button { background: none; border: none; color: var(--cinza); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; padding-bottom: 6px; border-bottom: 1px solid transparent; }
+  .filtros button:hover { color: var(--branco); }
+  .filtros button.ativo { color: var(--branco); border-bottom-color: var(--branco); }
+
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2px; background: var(--linha); border: 1px solid var(--linha); }
+  .peca { background: var(--preto); position: relative; display: flex; flex-direction: column; }
+  .peca .numero { position: absolute; top: 16px; left: 18px; font-size: 12px; letter-spacing: 3px; color: var(--cinza); z-index: 2; }
+  .peca .etiqueta { position: absolute; top: 14px; right: 16px; z-index: 2; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; border: 1px solid var(--prata); color: var(--prata); padding: 4px 9px; }
+  .peca .visual { height: 360px; background: var(--grafite); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .peca .visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .peca .visual svg { width: 150px; height: 150px; color: #2c2c2c; transition: 0.4s; }
+  .peca:hover .visual svg { color: #555; transform: scale(1.08); }
+  .peca .rodape-peca { padding: 20px 22px 22px; }
+  .peca h3 { font-size: 26px; line-height: 1; }
+  .peca .tipo { color: var(--cinza); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin-top: 6px; }
+  .peca .tamanhos { display: flex; gap: 8px; margin-top: 16px; min-height: 34px; }
+  .peca .tam { background: none; border: 1px solid var(--linha); color: var(--branco); width: 44px; height: 34px; font-size: 12px; }
+  .peca .tam:hover { border-color: var(--branco); }
+  .peca .tam.escolhido { background: var(--branco); color: #000; border-color: var(--branco); }
+  .peca .linha-preco { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+  .peca .preco { font-size: 22px; font-weight: 700; }
+  .peca .add { background: none; border: 1px solid var(--branco); color: var(--branco); padding: 11px 20px; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; transition: 0.2s; }
+  .peca .add:hover { background: var(--branco); color: #000; }
+
+  /* ---------- MANIFESTO ---------- */
+  .manifesto { padding: 120px 36px; text-align: center; border-top: 1px solid var(--linha); }
+  .manifesto svg { width: 70px; height: 70px; margin: 0 auto 30px; display: block; }
+  .manifesto p { max-width: 900px; margin: 0 auto; font-size: clamp(24px, 4vw, 46px); line-height: 1.15; }
+  .manifesto p em { font-style: normal; color: transparent; -webkit-text-stroke: 1px var(--branco); }
+
+  /* ---------- INFOS ---------- */
+  .infos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
+  .infos div { padding: 40px 30px; border-right: 1px solid var(--linha); }
+  .infos div:last-child { border-right: none; }
+  .infos b { display: block; font-size: 38px; }
+  .infos span { color: var(--cinza); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+
+  /* ---------- RODAPE ---------- */
+  footer { padding: 70px 36px 40px; overflow: hidden; }
+  .rodape-links { display: flex; gap: 30px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--cinza); flex-wrap: wrap; }
+  .rodape-links a:hover { color: var(--branco); }
+  .rodape-gigante { font-size: clamp(60px, 16vw, 240px); line-height: 0.85; margin-top: 50px; color: #161616; white-space: nowrap; }
+  .copia { color: #4a4a4a; font-size: 12px; letter-spacing: 3px; margin-top: 24px; }
+
+  /* ---------- CARRINHO LATERAL ---------- */
+  .escurecer { position: fixed; inset: 0; background: rgba(0,0,0,0.7); opacity: 0; pointer-events: none; transition: 0.3s; z-index: 60; }
+  .escurecer.aberto { opacity: 1; pointer-events: auto; }
+  .gaveta { position: fixed; top: 0; right: -460px; width: 440px; max-width: 100%; height: 100%; background: var(--preto); border-left: 1px solid var(--branco); z-index: 70; display: flex; flex-direction: column; transition: right 0.35s; }
+  .gaveta.aberta { right: 0; }
+  .gaveta-topo { display: flex; justify-content: space-between; align-items: center; padding: 26px 28px; border-bottom: 1px solid var(--linha); }
+  .gaveta-topo h3 { font-size: 30px; }
+  .gaveta-topo button { background: none; border: none; color: #fff; font-size: 32px; line-height: 1; }
+  .gaveta-itens { flex: 1; overflow-y: auto; padding: 6px 28px; }
+  .gaveta-item { display: flex; justify-content: space-between; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--linha); }
+  .gaveta-item .nome { font-size: 22px; }
+  .gaveta-item small { display: block; color: var(--cinza); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+  .gaveta-item button { background: none; border: none; color: var(--cinza); font-size: 12px; text-decoration: underline; margin-top: 8px; }
+  .gaveta-item .valor { font-weight: 700; }
+  .gaveta-vazia { color: var(--cinza); padding: 40px 0; letter-spacing: 2px; font-size: 13px; text-transform: uppercase; }
+  .gaveta-pe { padding: 26px 28px; border-top: 1px solid var(--linha); }
+  .gaveta-total { display: flex; justify-content: space-between; font-size: 30px; margin-bottom: 18px; }
+  .gaveta-pe .fechar-compra { width: 100%; background: var(--branco); color: #000; border: none; padding: 18px; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; font-weight: 700; }
+  .gaveta-pe .fechar-compra:hover { background: var(--prata); }
+  .gaveta-pe p { color: var(--cinza); font-size: 11px; margin-top: 12px; text-align: center; letter-spacing: 1px; }
+
+  @media (max-width: 700px) {
+    .topo { padding: 16px 18px; }
+    .topo-links { display: none; }
+    .colecao { padding: 70px 16px 40px; }
+    .manifesto, footer { padding-left: 20px; padding-right: 20px; }
+  }
+  .peca .visual img { object-fit: contain; background: #fff; }
+  .peca .tamanhos { flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<!-- Molde do diamante: desenhado uma vez, usado em varios lugares -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="diamante" viewBox="0 0 100 100">
+      <polygon points="22,12 78,12 96,36 4,36" fill="#ffffff"/>
+      <polygon points="22,12 38,36 4,36" fill="#d6d6d6"/>
+      <polygon points="50,12 62,36 38,36" fill="#ececec"/>
+      <polygon points="78,12 96,36 62,36" fill="#bdbdbd"/>
+      <polygon points="4,36 96,36 50,94" fill="#a8a8a8"/>
+      <polygon points="4,36 38,36 50,94" fill="#8e8e8e"/>
+      <polygon points="38,36 62,36 50,94" fill="#cfcfcf"/>
+      <polygon points="62,36 96,36 50,94" fill="#6f6f6f"/>
+      <polygon points="22,12 78,12 96,36 50,94 4,36" fill="none" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/>
+      <polyline points="4,36 96,36" fill="none" stroke="#000" stroke-width="1.2"/>
+    </symbol>
+    <symbol id="contorno" viewBox="0 0 100 100">
+      <polygon points="22,12 78,12 96,36 50,94 4,36" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+      <polyline points="4,36 96,36" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <polyline points="22,12 38,36 50,94 62,36 78,12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+      <polyline points="50,12 38,36 M50,12 62,36" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    </symbol>
+    <symbol id="camiseta" viewBox="0 0 200 220">
+      <path d="M65 30 L90 18 L110 18 L135 30 L170 48 L155 75 L135 63 L135 200 L65 200 L65 63 L45 75 L30 48 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="moletom" viewBox="0 0 200 220">
+      <path d="M60 40 L80 20 L120 20 L140 40 L175 60 L160 85 L140 72 L140 200 L60 200 L60 72 L40 85 L25 60 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M80 20 C80 38 120 38 120 20" fill="none" stroke="currentColor" stroke-width="3"/>
+    </symbol>
+    <symbol id="calca" viewBox="0 0 200 220">
+      <path d="M55 20 L145 20 L150 110 L165 200 L125 200 L108 110 L100 90 L92 110 L75 200 L35 200 L50 110 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="acessorio" viewBox="0 0 200 220">
+      <path d="M40 120 C40 75 70 50 100 50 C130 50 160 75 160 120 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M40 120 L170 120 L155 132 L40 132 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topo">
+  <a href="#" class="marca"><svg><use href="#diamante"/></svg> DIAMOND CLUB</a>
+  <div class="topo-links">
+    <a href="#colecao">Coleção</a>
+    <a href="#manifesto">Clube</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <button onclick="abrirSacola()">Sacola (<span id="contador">0</span>)</button>
+</header>
+
+<section class="capa">
+  <svg class="capa-diamante" viewBox="0 0 100 100" style="color:#fff"><use href="#contorno"/></svg>
+  <small>Streetwear · Oversized · Trap</small>
+  <h1 class="anton">Diamond<br><span class="contorno">Club</span></h1>
+  <a href="#colecao" class="botao-capa">Entrar no clube <span>↓</span></a>
+  <div class="rolar">ROLE</div>
+</section>
+
+<div class="faixa" aria-hidden="true">
+  <div class="faixa-trilho anton" id="trilho"></div>
+</div>
+
+<section class="colecao" id="colecao">
+  <div class="colecao-topo">
+    <h2 class="anton">Coleção<br>01</h2>
+    <div class="filtros" id="filtros">
+      <button class="ativo" data-tipo="todos">Tudo</button>
+      <button data-tipo="camiseta">Camisetas</button>
+      <button data-tipo="moletom">Moletons</button>
+      <button data-tipo="calca">Calças</button>
+      <button data-tipo="acessorio">Acessórios</button>
+      <button data-tipo="calcado">Calçados</button>
+    </div>
+  </div>
+  <div class="grade" id="grade"></div>
+</section>
+
+<section class="manifesto" id="manifesto">
+  <svg><use href="#diamante"/></svg>
+  <p class="anton">Não é só roupa. É <em>brilho</em> que se conquista na rua, no corre e na <em>madrugada</em>.</p>
+</section>
+
+<section class="infos">
+  <div><b class="anton">Pix</b><span>5% de desconto</span></div>
+  <div><b class="anton">12x</b><span>No cartão</span></div>
+  <div><b class="anton">7 dias</b><span>Pra trocar</span></div>
+  <div><b class="anton">Brasil</b><span>Envio pra todo canto</span></div>
+</section>
+
+<footer id="contato">
+  <div class="rodape-links">
+    <a href="#">Instagram</a>
+    <a href="#">TikTok</a>
+    <a href="#">WhatsApp</a>
+  </div>
+  <div class="rodape-gigante anton">Diamond Club</div>
+  <div class="copia">© 2026 DIAMOND CLUB. PROTÓTIPO DE ESTUDO, NADA À VENDA.</div>
+</footer>
+
+<div class="escurecer" id="escurecer" onclick="fecharSacola()"></div>
+<aside class="gaveta" id="gaveta">
+  <div class="gaveta-topo">
+    <h3 class="anton">Sua sacola</h3>
+    <button onclick="fecharSacola()" aria-label="Fechar">×</button>
+  </div>
+  <div class="gaveta-itens" id="itens"></div>
+  <div class="gaveta-pe">
+    <div class="gaveta-total anton"><span>Total</span><span id="total">R$ 0,00</span></div>
+    <button class="fechar-compra" onclick="finalizar()">Finalizar compra</button>
+    <p>O pagamento de verdade ainda vai ser ligado.</p>
+  </div>
+</aside>
+
+<script>
+  // ====== AQUI VOCÊ MEXE NAS SUAS PEÇAS ======
+  // Para colocar foto: ponha o arquivo na mesma pasta e escreva o nome em "foto".
+  const pecas = [
+    { id: 1, nome: "Bape Sta Preto", tipo: "calcado", nomeTipo: "Tênis", preco: 399.90, etiqueta: "Novo", foto: "bape.jpg",
+      tamanhos: ["36","36.5","37","38","39","40","40.5","41","42","42.5","43","44","45"] },
+    { id: 2, nome: "Short Chrome Hearts", tipo: "calca", nomeTipo: "Short", preco: 249.90, etiqueta: "", foto: "short.jpg",
+      tamanhos: ["28","30","32","34","36"] },
+    { id: 3, nome: "Manga Longa Chrome Hearts", tipo: "camiseta", nomeTipo: "Camiseta", preco: 199.90, etiqueta: "", foto: "manga.jpg",
+      tamanhos: ["S","M","L","XL"] },
+    { id: 4, nome: "Calça Corteiz", tipo: "calca", nomeTipo: "Calça", preco: 229.90, etiqueta: "", foto: "calca.jpg",
+      tamanhos: ["S","M","L","XL"] },
+    { id: 5, nome: "Mihara Low", tipo: "calcado", nomeTipo: "Tênis", preco: 449.90, etiqueta: "", foto: "mihara.jpg",
+      tamanhos: ["36","37","38","39","40","41","42","43","44","45"] },
+    { id: 6, nome: "Bota Timberland", tipo: "calcado", nomeTipo: "Bota", preco: 499.90, etiqueta: "", foto: "timberland.jpg",
+      tamanhos: ["40","41","41.5","42","43","43.5","44","45"] }
+  ];
+  const frases = ["DIAMOND CLUB", "PEÇAS LIMITADAS", "OVERSIZED", "TRAP", "STREETWEAR"];
+  // ===========================================
+
+  const tamanhosPorTipo = {
+    camiseta: ["P","M","G","GG"],
+    moletom: ["P","M","G","GG"],
+    calca: ["38","40","42","44"],
+    acessorio: []
+  };
+
+  let carrinho = [];
+  let escolhas = {};
+  let filtroAtual = "todos";
+
+  function dinheiro(v) {
+    return "R$ " + v.toFixed(2).replace(".", ",");
+  }
+
+  function montarTrilho() {
+    const uma = frases.map(f => `<span>${f}</span><svg><use href="#diamante"/></svg>`).join("");
+    document.getElementById("trilho").innerHTML = uma + uma + uma + uma;
+  }
+
+  function desenhar() {
+    const grade = document.getElementById("grade");
+    grade.innerHTML = "";
+    pecas.filter(p => filtroAtual === "todos" || p.tipo === filtroAtual).forEach((p, n) => {
+      const tams = (p.tamanhos || tamanhosPorTipo[p.tipo]).map(t =>
+        `<button class="tam ${escolhas[p.id] === t ? 'escolhido' : ''}" onclick="escolher(${p.id}, '${t}')">${t}</button>`
+      ).join("");
+      const etiqueta = p.etiqueta ? `<span class="etiqueta">${p.etiqueta}</span>` : "";
+      const visual = p.foto
+        ? `<img src="${p.foto}" alt="${p.nome}">`
+        : `<svg><use href="#${p.tipo}"/></svg>`;
+      const numero = String(n + 1).padStart(2, "0");
+      grade.innerHTML += `
+        <article class="peca">
+          <span class="numero">${numero}</span>
+          ${etiqueta}
+          <div class="visual">${visual}</div>
+          <div class="rodape-peca">
+            <h3 class="anton">${p.nome}</h3>
+            <div class="tipo">${p.nomeTipo}</div>
+            <div class="tamanhos">${tams}</div>
+            <div class="linha-preco">
+              <span class="preco">${dinheiro(p.preco)}</span>
+              <button class="add" onclick="adicionar(${p.id})">Adicionar</button>
+            </div>
+          </div>
+        </article>`;
+    });
+  }
+
+  document.getElementById("filtros").addEventListener("click", e => {
+    if (e.target.tagName !== "BUTTON") return;
+    document.querySelectorAll("#filtros button").forEach(b => b.classList.remove("ativo"));
+    e.target.classList.add("ativo");
+    filtroAtual = e.target.dataset.tipo;
+    desenhar();
+  });
+
+  function escolher(id, tamanho) {
+    escolhas[id] = tamanho;
+    desenhar();
+  }
+
+  function adicionar(id) {
+    const p = pecas.find(x => x.id === id);
+    const precisaTamanho = (p.tamanhos || tamanhosPorTipo[p.tipo]).length > 0;
+    const tamanho = precisaTamanho ? escolhas[id] : "Único";
+    if (!tamanho) { alert("Escolhe o tamanho primeiro!"); return; }
+    carrinho.push({ nome: p.nome, preco: p.preco, tamanho: tamanho });
+    atualizarSacola();
+    abrirSacola();
+  }
+
+  function remover(i) {
+    carrinho.splice(i, 1);
+    atualizarSacola();
+  }
+
+  function atualizarSacola() {
+    document.getElementById("contador").textContent = carrinho.length;
+    const itens = document.getElementById("itens");
+    if (carrinho.length === 0) {
+      itens.innerHTML = '<p class="gaveta-vazia">Sua sacola está vazia.</p>';
+    } else {
+      itens.innerHTML = carrinho.map((i, n) =>
+        `<div class="gaveta-item"><div><span class="nome anton">${i.nome}</span><small>Tamanho ${i.tamanho}</small><button onclick="remover(${n})">remover</button></div><div class="valor">${dinheiro(i.preco)}</div></div>`
+      ).join("");
+    }
+    const total = carrinho.reduce((soma, i) => soma + i.preco, 0);
+    document.getElementById("total").textContent = dinheiro(total);
+  }
+
+  function abrirSacola() {
+    document.getElementById("gaveta").classList.add("aberta");
+    document.getElementById("escurecer").classList.add("aberto");
+  }
+  function fecharSacola() {
+    document.getElementById("gaveta").classList.remove("aberta");
+    document.getElementById("escurecer").classList.remove("aberto");
+  }
+  function finalizar() {
+    if (carrinho.length === 0) { alert("Sua sacola está vazia."); return; }
+    alert("Aqui vai entrar o pagamento de verdade. Por enquanto é só uma simulação.");
+  }
+
+  montarTrilho();
+  desenhar();
+  atualizarSacola();
+</script>
+
+</body>
+</html>
